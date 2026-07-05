@@ -217,6 +217,22 @@ function freshFixture() {
   fs.rmSync(root, { recursive: true, force: true });
 }
 
+
+// ---------- 6. Claude Code plugin packaging (R9) ----------
+{
+  console.log("\n[6] plugin packaging");
+  const rootDir = path.join(__dirname, "..");
+  const pj = JSON.parse(fs.readFileSync(path.join(rootDir, ".claude-plugin", "plugin.json"), "utf8"));
+  ok(pj.name === "code-graph" && /^\d+\.\d+\.\d+$/.test(pj.version) && typeof pj.repository === "string", "R9.1 plugin.json: kebab name, semver, string repository URL");
+  const mp = JSON.parse(fs.readFileSync(path.join(rootDir, ".claude-plugin", "marketplace.json"), "utf8"));
+  ok(mp.plugins?.[0]?.source === "./" && mp.plugins[0].name === pj.name, "R9.2 marketplace.json self-references the plugin");
+  const mcp = JSON.parse(fs.readFileSync(path.join(rootDir, ".mcp.json"), "utf8"));
+  ok(mcp.mcpServers?.["code-graph"]?.args?.includes("@ashkand/code-graph-mcp"), "R9.3 plugin .mcp.json launches the published server against the project dir");
+  ok(fs.existsSync(path.join(rootDir, "skills", "code-graph", "SKILL.md")), "R9.4 skill dir at plugin root (auto-loaded by plugin system)");
+  ok(pj.version === JSON.parse(fs.readFileSync(path.join(rootDir, "package.json"), "utf8")).version, "R9.5 plugin version matches npm package version");
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
+
 
 process.exit(failed ? 1 : 0);

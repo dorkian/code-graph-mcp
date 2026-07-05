@@ -1,0 +1,19 @@
+{
+  "name": "code-graph",
+  "version": "0.3.1",
+  "description": "Code-intelligence knowledge graph for your repo: ask where a page lands in the backend, what depends on a component, or get a Mermaid map — via 7 MCP tools plus a skill that teaches Claude to query the graph instead of grepping.",
+  "author": {
+    "name": "dorkian",
+    "url": "https://github.com/dorkian"
+  },
+  "homepage": "https://github.com/dorkian/code-graph-mcp",
+  "repository": "https://github.com/dorkian/code-graph-mcp",
+  "license": "MIT",
+  "keywords": [
+    "code-intelligence",
+    "knowledge-graph",
+    "mcp",
+    "monorepo",
+    "token-optimization"
+  ]
+}

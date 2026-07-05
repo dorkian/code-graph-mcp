@@ -1,0 +1,14 @@
+{
+  "name": "code-graph-mcp",
+  "owner": {
+    "name": "dorkian",
+    "url": "https://github.com/dorkian"
+  },
+  "plugins": [
+    {
+      "name": "code-graph",
+      "source": "./",
+      "description": "Repo knowledge graph: FE→BE flow tracing, component relations, blast-radius analysis, and Mermaid diagrams — fewer tool calls and tokens than grep/read loops."
+    }
+  ]
+}

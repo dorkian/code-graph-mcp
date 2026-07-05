@@ -44,7 +44,56 @@ files in milliseconds with two pure-JS dependencies.
 
 ## Install
 
-### Fastest: let the CLI configure your client
+### Claude Code: install as a plugin (recommended)
+
+Two commands inside any Claude Code session — no config files:
+
+```
+/plugin marketplace add dorkian/code-graph-mcp
+/plugin install code-graph@code-graph-mcp
+```
+
+The plugin bundles the MCP server (starts automatically, indexing whatever
+project you're in) **and** the skill that teaches Claude to query the graph
+instead of grepping. Update later with `/plugin update`, remove with
+`/plugin uninstall` — nothing to hand-edit. When Claude Code asks you to
+approve the plugin's MCP server on first use, that's the standard trust gate
+for plugin-declared servers.
+
+#### Same thing from the terminal (no session needed)
+
+Every `/plugin` command is also a `claude plugin` CLI command, so the install
+is scriptable — dotfiles, onboarding scripts, CI:
+
+```bash
+claude plugin marketplace add dorkian/code-graph-mcp
+claude plugin install code-graph@code-graph-mcp
+```
+
+Pick where it lands with `--scope`:
+
+```bash
+claude plugin install code-graph@code-graph-mcp                  # user: all your projects (default)
+claude plugin install code-graph@code-graph-mcp --scope project  # this repo, shared with the team via VCS
+claude plugin install code-graph@code-graph-mcp --scope local    # this repo, just you
+```
+
+Verify and manage:
+
+```bash
+claude plugin list                                # installed plugins + status
+claude plugin marketplace list                    # registered marketplaces
+claude plugin marketplace update code-graph-mcp   # pull latest catalog
+claude plugin update code-graph                   # update the plugin itself
+claude plugin disable code-graph                  # keep installed, turn off
+claude plugin uninstall code-graph                # remove
+```
+
+Inside a session, `/mcp` should list the `code-graph` server and `/plugin`
+opens the manager UI. If `claude plugin` prints "unknown command", update
+Claude Code first (`claude --version` to check).
+
+### Or: let the CLI configure your client
 
 ```bash
 # Claude Code — writes .mcp.json AND installs the companion skill

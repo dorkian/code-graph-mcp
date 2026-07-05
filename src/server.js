@@ -25,7 +25,7 @@ function loadOrIndex(repoRoot) {
 }
 
 export function buildServer(ref) {
-  const server = new McpServer({ name: "code-graph-mcp", version: "0.2.2" });
+  const server = new McpServer({ name: "code-graph-mcp", version: "0.3.1" });
   const text = (s) => ({ content: [{ type: "text", text: s }] });
 
   server.registerTool("repo_summary", {

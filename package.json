@@ -1,6 +1,6 @@
 {
   "name": "@ashkand/code-graph-mcp",
-  "version": "0.2.2",
+  "version": "0.3.1",
   "description": "Local code-intelligence MCP server: index a mono-repo into a knowledge graph (routes, components, API calls, backend handlers) and answer structural questions in a fraction of the tokens.",
   "type": "module",
   "bin": {
