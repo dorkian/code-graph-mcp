@@ -1,0 +1,1 @@
+{ "name": "acme-mono", "private": true, "workspaces": ["apps/*", "services/notify"] }

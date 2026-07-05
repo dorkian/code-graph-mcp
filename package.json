@@ -1,0 +1,48 @@
+{
+  "name": "@dorkian/code-graph-mcp",
+  "version": "0.2.0",
+  "description": "Local code-intelligence MCP server: index a mono-repo into a knowledge graph (routes, components, API calls, backend handlers) and answer structural questions in a fraction of the tokens.",
+  "type": "module",
+  "bin": {
+    "code-graph-mcp": "bin/code-graph-mcp.js"
+  },
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node bin/code-graph-mcp.js",
+    "test": "node test/run-tests.js && node test/mcp-smoke.js && node test/http-smoke.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "code-intelligence",
+    "knowledge-graph",
+    "claude-code",
+    "cursor",
+    "monorepo",
+    "token-optimization"
+  ],
+  "author": "dorkian",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dorkian/code-graph-mcp.git"
+  },
+  "homepage": "https://github.com/dorkian/code-graph-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/dorkian/code-graph-mcp/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "skills/",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^3.25.76"
+  }
+}
