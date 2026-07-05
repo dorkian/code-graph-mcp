@@ -90,7 +90,7 @@ structural answers — especially frontend→backend flows.
 ### R6 — Publishable repo package
 - R6.1 Repo layout: `bin/`, `src/`, `skills/`, `test/` (with fixture
   mono-repo), `README.md`, `LICENSE` (MIT, © dorkian), `package.json` (name
-  `@dorkian/code-graph-mcp`, bin entry, repository field pointing at
+  `@ashkand/code-graph-mcp`, bin entry, repository field pointing at
   github.com/dorkian/code-graph-mcp), `.gitignore`, example `.mcp.json`
   snippet for Claude Code and Cursor config in README.
 - R6.2 README covers: what it is, install (npx + clone), client setup (Claude

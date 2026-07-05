@@ -200,7 +200,7 @@ function freshFixture() {
   execFileSync("node", [bin, "install", "claude-code", "--repo", root]);
   const cfg = JSON.parse(fs.readFileSync(path.join(root, ".mcp.json"), "utf8"));
   ok(cfg.mcpServers.other?.command === "foo", "E7 existing servers preserved on merge");
-  ok(cfg.mcpServers["code-graph"]?.args?.includes("github:dorkian/code-graph-mcp"), "R7.1 code-graph entry written to .mcp.json");
+  ok(cfg.mcpServers["code-graph"]?.args?.includes("@ashkand/code-graph-mcp"), "R7.1 code-graph entry written to .mcp.json");
   ok(fs.existsSync(path.join(root, ".claude", "skills", "code-graph", "SKILL.md")), "R7.1 skill copied to .claude/skills/code-graph/");
 
   // idempotency (E7): re-run, no duplication / no change

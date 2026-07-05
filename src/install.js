@@ -8,7 +8,7 @@ const SKILL_SRC = path.join(__dirname, "..", "skills", "code-graph");
 
 const SERVER_ENTRY = {
   command: "npx",
-  args: ["-y", "github:dorkian/code-graph-mcp", "--repo", "."],
+  args: ["-y", "@ashkand/code-graph-mcp", "--repo", "."],
 };
 
 function mergeMcpJson(file, entryArgs) {
@@ -45,7 +45,7 @@ export function install(target, repo) {
     }
     case "cursor": {
       const mcpFile = path.join(repo, ".cursor", "mcp.json");
-      const state = mergeMcpJson(mcpFile, { ...SERVER_ENTRY, args: ["-y", "github:dorkian/code-graph-mcp", "--repo", "${workspaceFolder}"] });
+      const state = mergeMcpJson(mcpFile, { ...SERVER_ENTRY, args: ["-y", "@ashkand/code-graph-mcp", "--repo", "${workspaceFolder}"] });
       lines.push(`${state}: ${mcpFile} (mcpServers.code-graph)`);
       lines.push("done. Reload Cursor; the code-graph tools appear under MCP.");
       break;
@@ -57,15 +57,15 @@ export function install(target, repo) {
       lines.push("Cursor:         code-graph-mcp install cursor --repo <path>");
       lines.push("");
       lines.push("Claude Desktop (claude_desktop_config.json):");
-      lines.push('  "code-graph": { "command": "npx", "args": ["-y", "github:dorkian/code-graph-mcp", "--repo", "/abs/path/to/repo"] }');
+      lines.push('  "code-graph": { "command": "npx", "args": ["-y", "@ashkand/code-graph-mcp", "--repo", "/abs/path/to/repo"] }');
       lines.push("");
       lines.push("Codex CLI (~/.codex/config.toml):");
       lines.push("  [mcp_servers.code-graph]");
       lines.push('  command = "npx"');
-      lines.push('  args = ["-y", "github:dorkian/code-graph-mcp", "--repo", "/abs/path/to/repo"]');
+      lines.push('  args = ["-y", "@ashkand/code-graph-mcp", "--repo", "/abs/path/to/repo"]');
       lines.push("");
       lines.push("Claude.ai / Claude Desktop custom connector (remote):");
-      lines.push("  host with: npx -y github:dorkian/code-graph-mcp --repo <path> --http --port 3333 --auth-token <secret>");
+      lines.push("  host with: npx -y @ashkand/code-graph-mcp --repo <path> --http --port 3333 --auth-token <secret>");
       lines.push("  then add https://your-domain/mcp/<secret> in Settings > Connectors (see README).");
     }
   }

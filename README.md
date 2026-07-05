@@ -44,26 +44,21 @@ files in milliseconds with two pure-JS dependencies.
 
 ## Install
 
-> **`github:dorkian/code-graph-mcp` vs `@dorkian/code-graph-mcp`?**
-> The `github:` form tells npx to install straight from
-> https://github.com/dorkian/code-graph-mcp — it works the moment the repo is
-> public, no npm account involved. `@dorkian/code-graph-mcp` is the package's
-> name on the npm registry and only works after `npm publish`; once published,
-> you can use either interchangeably (npm installs are faster since they're
-> cached and versioned).
-
 ### Fastest: let the CLI configure your client
 
 ```bash
 # Claude Code — writes .mcp.json AND installs the companion skill
-npx -y github:dorkian/code-graph-mcp install claude-code --repo .
+npx -y @ashkand/code-graph-mcp install claude-code --repo .
 
 # Cursor — writes .cursor/mcp.json
-npx -y github:dorkian/code-graph-mcp install cursor --repo .
+npx -y @ashkand/code-graph-mcp install cursor --repo .
 
 # anything else — prints ready-to-paste config for Claude Desktop, Codex CLI, …
-npx -y github:dorkian/code-graph-mcp install
+npx -y @ashkand/code-graph-mcp install
 ```
+
+No npm? Every command also works straight from the repo by swapping
+`@ashkand/code-graph-mcp` for `github:dorkian/code-graph-mcp`.
 
 That's it — restart your client and ask *"where does LoginPage land in the backend?"*
 
@@ -73,11 +68,11 @@ Paste this into Claude Code, Cursor, Codex, or any coding agent with shell acces
 
 ```text
 Install the code-graph-mcp server in this repo:
-1. Run: npx -y github:dorkian/code-graph-mcp install claude-code --repo .
-   (if this isn't Claude Code, run `npx -y github:dorkian/code-graph-mcp install`
+1. Run: npx -y @ashkand/code-graph-mcp install claude-code --repo .
+   (if this isn't Claude Code, run `npx -y @ashkand/code-graph-mcp install`
    and apply the printed config for the client you are instead)
 2. Add `.codegraph/` to .gitignore if it isn't there.
-3. Run: npx -y github:dorkian/code-graph-mcp --repo . --index
+3. Run: npx -y @ashkand/code-graph-mcp --repo . --index
    and show me the node/edge counts it reports.
 4. From now on, prefer the code-graph MCP tools (repo_summary,
    find_component_relations, map_frontend_to_backend, search_symbols,
@@ -113,7 +108,7 @@ code-graph-mcp --repo . --index --full   # rebuild from scratch
   "mcpServers": {
     "code-graph": {
       "command": "npx",
-      "args": ["-y", "github:dorkian/code-graph-mcp", "--repo", "."]
+      "args": ["-y", "@ashkand/code-graph-mcp", "--repo", "."]
     }
   }
 }
@@ -130,7 +125,7 @@ Then copy `skills/code-graph/` into `.claude/skills/` (the `install claude-code`
   "mcpServers": {
     "code-graph": {
       "command": "npx",
-      "args": ["-y", "github:dorkian/code-graph-mcp", "--repo", "${workspaceFolder}"]
+      "args": ["-y", "@ashkand/code-graph-mcp", "--repo", "${workspaceFolder}"]
     }
   }
 }
@@ -145,7 +140,7 @@ Then copy `skills/code-graph/` into `.claude/skills/` (the `install claude-code`
   "mcpServers": {
     "code-graph": {
       "command": "npx",
-      "args": ["-y", "github:dorkian/code-graph-mcp", "--repo", "/abs/path/to/repo"]
+      "args": ["-y", "@ashkand/code-graph-mcp", "--repo", "/abs/path/to/repo"]
     }
   }
 }
@@ -158,7 +153,7 @@ Then copy `skills/code-graph/` into `.claude/skills/` (the `install claude-code`
 ```toml
 [mcp_servers.code-graph]
 command = "npx"
-args = ["-y", "github:dorkian/code-graph-mcp", "--repo", "/abs/path/to/repo"]
+args = ["-y", "@ashkand/code-graph-mcp", "--repo", "/abs/path/to/repo"]
 ```
 </details>
 
@@ -174,7 +169,7 @@ public internet over Streamable HTTP. That's what `--http` mode is for:
 
 ```bash
 # on your VPS, next to a checkout of the repo you want indexed
-npx -y github:dorkian/code-graph-mcp --repo /srv/my-monorepo \
+npx -y @ashkand/code-graph-mcp --repo /srv/my-monorepo \
   --http --port 3333 --auth-token "$(openssl rand -hex 24)"
 ```
 
