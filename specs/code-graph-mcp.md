@@ -90,7 +90,7 @@ structural answers — especially frontend→backend flows.
 ### R6 — Publishable repo package
 - R6.1 Repo layout: `bin/`, `src/`, `skills/`, `test/` (with fixture
   mono-repo), `README.md`, `LICENSE` (MIT, © dorkian), `package.json` (name
-  `@ashkand/code-graph-mcp`, bin entry, repository field pointing at
+  `@dorkian/code-graph-mcp`, bin entry, repository field pointing at
   github.com/dorkian/code-graph-mcp), `.gitignore`, example `.mcp.json`
   snippet for Claude Code and Cursor config in README.
 - R6.2 README covers: what it is, install (npx + clone), client setup (Claude
@@ -168,17 +168,3 @@ structural answers — especially frontend→backend flows.
 ### Additional definition of done
 - D4 Automated tests cover: install merge/idempotency (E7), and an HTTP smoke
   test (initialize + tools/list + tools/call over real HTTP, plus the 401 case).
-
-### R9 — Claude Code plugin packaging (Amendment v0.3)
-- R9.1 `.claude-plugin/plugin.json` manifest: name `code-graph` (skill
-  namespace), semver, author, string repository URL.
-- R9.2 `.claude-plugin/marketplace.json` making the repo its own marketplace
-  with a `source: "./"` self-reference, so install is
-  `/plugin marketplace add dorkian/code-graph-mcp` +
-  `/plugin install code-graph@code-graph-mcp`.
-- R9.3 Plugin-level `.mcp.json` launching `npx -y @ashkand/code-graph-mcp
-  --repo .` automatically when the plugin is enabled.
-- R9.4 Existing `skills/code-graph/` is auto-loaded by the plugin system
-  (namespaced as code-graph:code-graph).
-- R9.5 Plugin version kept in lockstep with the npm package version; README
-  documents plugin install as the recommended Claude Code path.
